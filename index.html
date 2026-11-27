@@ -196,6 +196,9 @@
   footer img{height:30px}
   footer .cred{font-size:.78rem;color:#5f6874;flex-basis:100%}
   footer .cred a{color:#7d8794}
+  footer .marca{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  footer .adm{font-size:.78rem;color:#5f6874;text-decoration:none}
+  footer .adm:hover{color:#7d8794;text-decoration:underline;text-underline-offset:3px}
 
   /* animações de rolagem */
   .rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
@@ -400,7 +403,7 @@
 </main>
 
 <footer><div class="w">
-  <img src="logo.png" alt="Engrena">
+  <div class="marca"><img src="logo.png" alt="Engrena"><a class="adm" href="painel/" rel="nofollow">Área do administrador</a></div>
   <a class="foot-manual" id="baixar-manual" href="https://fdhkcbsazgidnmkxspwg.supabase.co/storage/v1/object/public/app-updates/Manual_do_Usuario_Engrena.pdf?download=Manual_do_Usuario_Engrena.pdf" title="Manual do usuário (PDF)">© <span id="ano"></span> Engrena · Gestão e planejamento da manutenção</a>
   <span class="cred">Fotos: <a href="https://unsplash.com/?utm_source=engrena&utm_medium=referral" rel="noopener" target="_blank">Unsplash</a> (licença Unsplash).</span>
 </div></footer>
