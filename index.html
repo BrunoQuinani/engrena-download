@@ -4,39 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engrena — Gestão e planejamento da manutenção</title>
-<meta name="description" content="Engrena: planejamento e controle da manutenção industrial. Planos preventivos, ordens de serviço, estoque, compras e indicadores PCM no computador e no celular.">
+<meta name="description" content="Engrena: planejamento e controle da manutenção industrial. Planos preventivos, ordens de serviço, programação, estoque, compras e indicadores PCM no computador e no celular.">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:title" content="Engrena — Gestão e planejamento da manutenção">
-<meta property="og:description" content="Planos, ordens, estoque, compras e indicadores de manutenção, no computador e no celular.">
-<meta property="og:image" content="https://engrena-app.pages.dev/img/hero-m.webp">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:760px)">
+<meta property="og:description" content="Planos, ordens, programação, estoque, compras e indicadores de manutenção, no computador e no celular.">
+<meta property="og:image" content="https://engrena-app.pages.dev/img/tela-programacao.webp">
+<link rel="preload" as="image" href="img/tela-programacao.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0d10; --bg2:#111418; --card:#161a20; --linha:rgba(255,255,255,.09); --texto:#f1f3f6; --suave:#a2abb8;
+    --bg:#0b0d10; --bg2:#111418; --card:#161a20; --card2:#1b2028; --linha:rgba(255,255,255,.09); --texto:#f1f3f6; --suave:#a2abb8;
     --laranja:#ff6a1a; --laranja2:#e8590c; --prata:#c9ced6; --ok:#34c759;
     --fh:"Manrope",Inter,system-ui,sans-serif; --fb:Inter,"Segoe UI",system-ui,sans-serif;
     --ease:cubic-bezier(.2,.7,.1,1); --g:clamp(16px,4vw,56px);
   }
-  *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:80px}
+  *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{margin:0;background:var(--bg);color:var(--texto);font:16px/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit} img{max-width:100%;display:block}
+  a{color:inherit} img{max-width:100%;height:auto;display:block}
   h1,h2,h3{font-family:var(--fh);letter-spacing:-.025em;margin:0}
-  .w{width:100%;max-width:1360px;margin:0 auto;padding:0 var(--g)}
+  .w{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--g)}
   .ov{display:inline-flex;align-items:center;gap:10px;color:var(--laranja);font:700 .78rem/1 var(--fb);letter-spacing:.18em;text-transform:uppercase}
   .ov::before{content:"";width:26px;height:2px;background:currentColor}
-  .h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;margin:18px 0 18px}
-  .h2 em{font-style:normal;color:var(--laranja)}
-  .sub{color:var(--suave);font-size:clamp(1rem,1.3vw,1.15rem);max-width:38em;margin:0}
+  .h2{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.05;margin:18px 0 18px}
+  .h2 em,.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--laranja),#ffb170);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--suave);font-size:clamp(1rem,1.3vw,1.15rem);max-width:40em;margin:0}
+  .centro{text-align:center}.centro .sub{margin:0 auto}
+  section{position:relative}
+  .bloco{padding:clamp(80px,12vh,140px) 0}
 
-  /* progresso + topo */
+  /* topo */
   #prog{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(90deg,var(--laranja2),#ffa35c);transform-origin:0 50%;transform:scaleX(0)}
-  header.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
-  header.topo.solido{background:rgba(11,13,16,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--linha)}
+  header.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+  header.topo.solido{background:rgba(11,13,16,.8);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--linha)}
   .topo .w{display:flex;align-items:center;gap:28px;height:76px}
   .topo img.logo{height:34px;width:auto}
   .topo nav{display:flex;gap:30px;margin-left:auto;align-items:center}
@@ -44,7 +46,8 @@
   .topo nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--laranja);transform:scaleX(0);transition:transform .3s var(--ease)}
   .topo nav a:not(.btn):hover{color:#fff}.topo nav a:not(.btn):hover::after{transform:scaleX(1)}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:12px;font:600 1rem var(--fb);text-decoration:none;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s;cursor:pointer;position:relative;overflow:hidden}
+  /* botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:15px 26px;border-radius:12px;font:600 1rem var(--fb);text-decoration:none;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
   .btn.prim{background:linear-gradient(180deg,var(--laranja),var(--laranja2));color:#fff;box-shadow:0 10px 30px rgba(255,106,26,.35)}
   .btn.prim::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
   .btn.prim:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,106,26,.45)}
@@ -52,85 +55,153 @@
   .btn.sec{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px)}
   .btn.sec:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
   .btn.peq{padding:10px 18px;font-size:.9rem;border-radius:10px}
-  .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  .btn:disabled{opacity:.4;cursor:default;transform:none}
   .btn svg{width:19px;height:19px;flex:none}
 
-  /* hero */
-  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-  .hero .bg{position:absolute;inset:-6% 0 0 0;z-index:-2;background:url(img/hero.webp) center 40%/cover no-repeat;animation:kb 22s ease-out both;will-change:transform}
-  @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-     linear-gradient(90deg,rgba(8,9,12,.92) 0%,rgba(8,9,12,.72) 38%,rgba(8,9,12,.15) 75%),
-     linear-gradient(0deg,var(--bg) 0%,rgba(11,13,16,0) 38%)}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
-  .hero .w{padding-top:130px;padding-bottom:clamp(40px,8vh,90px)}
-  .selo{display:inline-flex;gap:9px;align-items:center;font-size:.84rem;color:#dfe3e8;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);backdrop-filter:blur(8px);padding:7px 14px;border-radius:99px}
-  .selo i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,199,89,.6);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
-  .hero h1{font-size:clamp(2.6rem,7.2vw,6.4rem);line-height:.98;margin:26px 0 24px;max-width:12.5em;font-weight:800}
-  .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+  /* hero: o produto de verdade na primeira dobra */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:120px 0 70px}
+  .hero .bg{position:absolute;inset:0;z-index:-3;background:url(img/hero.webp) center 40%/cover no-repeat;opacity:.22;filter:grayscale(.3)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+     radial-gradient(900px 520px at 78% 42%,rgba(255,106,26,.22),transparent 65%),
+     linear-gradient(90deg,var(--bg) 0%,rgba(11,13,16,.86) 45%,rgba(11,13,16,.55) 100%),
+     linear-gradient(0deg,var(--bg) 0%,rgba(11,13,16,0) 35%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;pointer-events:none;
+     background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;
+     mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+  .hero .w{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,4vw,70px);align-items:center}
+  .selo{display:inline-flex;gap:9px;align-items:center;font-size:.84rem;color:#dfe3e8;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);padding:7px 14px;border-radius:99px}
+  .selo i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%{box-shadow:0 0 0 9px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,5rem);line-height:1;margin:24px 0 22px;font-weight:800}
+  .hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em}
   .hero h1 .l>span{display:inline-block;transform:translateY(105%);animation:sobe 1s var(--ease) forwards}
   .hero h1 .l:nth-child(2)>span{animation-delay:.12s}.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--laranja),#ffb170);-webkit-background-clip:text;background-clip:text;color:transparent}
   @keyframes sobe{to{transform:none}}
-  .hero .lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:#cfd5dd;max-width:36em;margin:0;opacity:0;animation:fade .9s .5s var(--ease) forwards}
-  .hero .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:36px 0 0;opacity:0;animation:fade .9s .65s var(--ease) forwards}
+  .hero .lead{font-size:clamp(1.05rem,1.4vw,1.22rem);color:#cfd5dd;max-width:33em;margin:0;opacity:0;animation:fade .9s .45s var(--ease) forwards}
+  .hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 0;opacity:0;animation:fade .9s .6s var(--ease) forwards}
+  .hero .provas{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--suave);font-size:.9rem;opacity:0;animation:fade .9s .75s var(--ease) forwards}
+  .hero .provas li{display:flex;align-items:center;gap:8px}
+  .hero .provas svg{width:17px;height:17px;color:var(--laranja);flex:none}
   @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  .numeros{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,8vh,80px);border-top:1px solid rgba(255,255,255,.14);opacity:0;animation:fade .9s .85s var(--ease) forwards}
-  .numeros div{padding:22px 20px 4px 0}
-  .numeros b{display:block;font:800 clamp(1.6rem,2.6vw,2.4rem)/1 var(--fh);color:#fff}
-  .numeros span{color:var(--suave);font-size:.9rem}
-  .rolar{position:absolute;right:var(--g);bottom:clamp(40px,8vh,90px);width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
-  .rolar::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:rola 1.8s infinite}
-  @keyframes rola{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-  /* faixa rolante */
-  .marquee{border-block:1px solid var(--linha);background:var(--bg2);overflow:hidden;padding:22px 0;white-space:nowrap}
-  .marquee .trilho{display:inline-flex;gap:56px;animation:corre 38s linear infinite;padding-left:56px}
-  .marquee span{font:700 clamp(1.1rem,2vw,1.6rem) var(--fh);color:#5d6673;display:inline-flex;align-items:center;gap:56px}
+  .palco{position:relative;perspective:1800px;margin-bottom:8%;opacity:0;animation:fade 1.1s .35s var(--ease) forwards}
+  .palco .gira{transform-style:preserve-3d;transition:transform .5s var(--ease);transform:rotateY(-9deg) rotateX(5deg)}
+  .note{border-radius:14px;background:#1b1e24;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.03);overflow:hidden}
+  .note .barra,.pc .barra{display:flex;align-items:center;gap:7px;height:30px;padding:0 13px;background:#0f1114;border-bottom:1px solid var(--linha)}
+  .note .barra i,.pc .barra i{width:9px;height:9px;border-radius:50%;background:#3a3f47}
+  .note .barra span,.pc .barra span{margin-left:10px;font-size:.74rem;color:var(--suave)}
+  .note img{width:100%;height:auto}
+  .fone{position:absolute;left:-6%;bottom:-24%;width:20%;min-width:96px;padding:7px;border-radius:30px;background:#0f1114;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px rgba(0,0,0,.7);transform:translateZ(30px);animation:flutua 7s ease-in-out infinite}
+  .fone img{border-radius:23px}
+  @keyframes flutua{50%{translate:0 -10px}}
+  .flut{position:absolute;display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:14px;background:rgba(22,26,32,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:.82rem;color:var(--suave);white-space:nowrap;transform:translateZ(40px);animation:flutua 6s ease-in-out infinite}
+  .flut b{display:block;color:#fff;font:800 1.05rem/1.1 var(--fh)}
+  .flut .bolha{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,106,26,.16);color:var(--laranja)}
+  .flut .bolha svg{width:18px;height:18px}
+  .flut.a{right:-3%;top:-7%;animation-delay:-2s}
+  .flut.b{right:6%;bottom:-9%;animation-delay:-4s}
+
+  /* faixa de módulos */
+  .marquee{border-block:1px solid var(--linha);background:var(--bg2);overflow:hidden;padding:20px 0;white-space:nowrap}
+  .marquee .trilho{display:inline-flex;gap:56px;animation:corre 40s linear infinite;padding-left:56px}
+  .marquee span{font:700 clamp(1.05rem,1.8vw,1.45rem) var(--fh);color:#5d6673;display:inline-flex;align-items:center;gap:56px}
   .marquee span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--laranja)}
   @keyframes corre{to{transform:translateX(-50%)}}
 
-  section{position:relative}
-  .bloco{padding:clamp(80px,13vh,150px) 0}
+  /* dores x solução */
+  .dores{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,18px);margin-top:54px}
+  .dor{position:relative;background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:30px;overflow:hidden;isolation:isolate;transition:border-color .3s,transform .4s var(--ease)}
+  .dor::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,106,26,.14),transparent 60%)}
+  .dor:hover{border-color:rgba(255,106,26,.35);transform:translateY(-4px)}.dor:hover::before{opacity:1}
+  .dor .antes{display:flex;gap:10px;align-items:flex-start;color:#8a93a0;font-size:.95rem;text-decoration:line-through;text-decoration-color:rgba(255,106,26,.55);margin:0 0 18px}
+  .dor .antes svg{width:18px;height:18px;flex:none;margin-top:3px;color:#5d6673}
+  .dor h3{font-size:1.3rem;margin-bottom:10px}
+  .dor p{margin:0;color:var(--suave);font-size:.97rem}
 
   /* escritório x campo */
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);margin-top:56px}
-  .painel{position:relative;min-height:clamp(420px,62vh,640px);border-radius:22px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:clamp(24px,3vw,44px)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);margin-top:54px}
+  .painel{position:relative;min-height:clamp(420px,58vh,600px);border-radius:22px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:clamp(24px,3vw,44px)}
   .painel img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
   .painel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,9,12,.95) 8%,rgba(8,9,12,.35) 55%,rgba(8,9,12,.1))}
   .painel:hover img{transform:scale(1.05)}
   .painel .rot{position:absolute;top:22px;left:22px;font:600 .78rem var(--fb);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:8px 13px;border-radius:99px}
-  .painel h3{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;margin-bottom:12px}
+  .painel h3{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:12px}
   .painel p{margin:0 0 18px;color:#c8ced7;max-width:30em}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chips span{font-size:.82rem;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
 
-  /* recursos (bento) */
-  .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(230px,auto);gap:clamp(12px,1.4vw,18px);margin-top:56px}
-  .cx{position:relative;grid-column:span 4;background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:30px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .3s,transform .4s var(--ease)}
-  .cx::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,106,26,.16),transparent 60%)}
-  .cx:hover{border-color:rgba(255,106,26,.35);transform:translateY(-4px)}.cx:hover::before{opacity:1}
-  .cx.f{color:#fff}.cx.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:transform 1s var(--ease)}
-  .cx.f::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,rgba(8,9,12,.94) 10%,rgba(8,9,12,.25) 70%)}
-  .cx.f:hover img{transform:scale(1.06)}
-  .cx.g8{grid-column:span 8}.cx.g6{grid-column:span 6}.cx.alto{grid-row:span 2}
-  .ico{width:48px;height:48px;border-radius:13px;background:rgba(255,106,26,.13);color:var(--laranja);display:grid;place-items:center;margin-bottom:auto}
-  .ico svg{width:24px;height:24px}
-  .cx h3{font-size:1.35rem;margin:22px 0 8px}
-  .cx p{margin:0;color:var(--suave);font-size:.97rem}.cx.f p{color:#cbd1d9}
+  /* demonstração */
+  #demo{background:radial-gradient(1100px 560px at 50% 0%,rgba(255,106,26,.12),transparent 70%),var(--bg2);border-block:1px solid var(--linha)}
+  .demo-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+  .demo-abas{display:inline-flex;gap:4px;padding:5px;background:var(--card);border:1px solid var(--linha);border-radius:14px}
+  .demo-abas button{white-space:nowrap;appearance:none;border:0;background:transparent;color:var(--suave);font:600 .95rem var(--fb);padding:11px 20px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:background .25s,color .25s}
+  .demo-abas button svg{width:18px;height:18px}
+  .demo-abas button[aria-selected="true"]{background:linear-gradient(180deg,var(--laranja),var(--laranja2));color:#fff}
+  .demo-palco{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(18px,2.6vw,44px);align-items:start}
+  .demo-quadro[hidden]{display:none}
+  .pc{border-radius:14px;background:#1b1e24;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden}
+  .tela{position:relative;overflow:hidden;background:#f2f5f8}
+  .tela iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#f2f5f8;pointer-events:none}
+  .tela .tampa{position:absolute;inset:0;z-index:1}
+  .tela .carregar{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#14171c;color:var(--suave);font-size:.95rem;text-align:center;padding:20px}
+  .tela .carregar::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--laranja);animation:roda 1s linear infinite}
+  @keyframes roda{to{transform:rotate(360deg)}}
+  .cel{width:min(100%,340px);margin:0 auto;padding:12px;border-radius:46px;background:#0f1114;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 100px rgba(0,0,0,.55)}
+  .cel .tela{border-radius:34px}
+  .tour{position:sticky;top:100px;background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:26px}
+  .tour .passo{color:var(--laranja);font:700 .76rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase}
+  .tour h3{font-size:1.4rem;margin:12px 0 10px}
+  .tour p{color:var(--suave);margin:0 0 22px;min-height:6.6em;font-size:.98rem}
+  .tour .nav{display:flex;gap:10px}
+  .tour .nav .btn{flex:1}
+  .telas{display:flex;flex-direction:column;gap:2px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--linha);max-height:330px;overflow:auto}
+  .telas button{appearance:none;border:0;background:transparent;color:var(--suave);text-align:left;font:500 .9rem var(--fb);padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:center}
+  .telas button span{font:700 .72rem var(--fb);color:#5d6673;width:18px}
+  .telas button:hover{background:rgba(255,255,255,.05);color:#fff}
+  .telas button[aria-current="true"]{background:rgba(255,106,26,.13);color:#fff}
+  .telas button[aria-current="true"] span{color:var(--laranja)}
+  .demo-nota{font-size:.84rem;color:#6d7682;margin:14px 0 0}
+
+  /* módulos */
+  .modulos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,18px);margin-top:54px}
+  .mod{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:26px;transition:border-color .3s,transform .4s var(--ease)}
+  .mod:hover{border-color:rgba(255,106,26,.35);transform:translateY(-4px)}
+  .ico{width:46px;height:46px;border-radius:13px;background:rgba(255,106,26,.13);color:var(--laranja);display:grid;place-items:center;margin-bottom:18px}
+  .ico svg{width:23px;height:23px}
+  .mod h3{font-size:1.12rem;margin-bottom:8px}
+  .mod p{margin:0;color:var(--suave);font-size:.93rem;line-height:1.55}
+  .mod-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:24px 28px;border-radius:18px;border:1px dashed rgba(255,106,26,.4);background:rgba(255,106,26,.06)}
+  .mod-cta p{margin:0;color:#dfe3e8}
+
+  /* destaques com telas reais */
+  .destaques{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,18px);margin-top:54px}
+  .dest{position:relative;grid-column:span 6;background:var(--card);border:1px solid var(--linha);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+  .dest .txt{padding:30px 30px 0}
+  .dest h3{font-size:1.4rem;margin-bottom:8px}
+  .dest p{margin:0;color:var(--suave)}
+  .dest .shot{margin:26px 0 0 30px;border-radius:12px 0 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-right:0;border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.35);transition:transform .8s var(--ease)}
+  .dest:hover .shot{transform:translate(-6px,-6px)}
+  .dest .shot{height:clamp(240px,26vw,360px);margin-top:auto}
+  .dest .txt+.shot{margin-top:26px}
+  .dest .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+  .dest .shot.fone-shot{margin:26px auto 0;width:62%;border-radius:22px 22px 0 0;border-right:1px solid rgba(255,255,255,.1)}
+  .dest .shot.fone-shot img{object-position:top center}
+  .dest:hover .shot.fone-shot{transform:translateY(-6px)}
+  .dest.estreito{grid-column:span 4}.dest.largo{grid-column:span 8}
+  .dest.icone{padding:30px;justify-content:flex-start}
+  .dest.icone .txt{padding:0}
 
   /* faixa parallax */
-  .banda{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .banda{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
   .banda .px{position:absolute;inset:-18% 0;z-index:-2;background-position:center;background-size:cover;will-change:transform}
   .banda::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,13,16,.55) 22%,rgba(11,13,16,.55) 78%,var(--bg) 100%),rgba(0,0,0,.25)}
-  .banda blockquote{margin:0;font:800 clamp(2rem,5vw,4.4rem)/1.05 var(--fh);letter-spacing:-.03em;max-width:15em}
+  .banda blockquote{margin:0;font:800 clamp(2rem,5vw,4.2rem)/1.05 var(--fh);letter-spacing:-.03em;max-width:15em}
   .banda blockquote em{font-style:normal;color:var(--laranja)}
   .banda .sub{margin-top:24px;color:#d2d7de}
 
   /* fluxo com rolagem fixa */
   .fluxo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:40px}
-  .fixo{position:sticky;top:110px;height:calc(100vh - 150px);max-height:680px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--linha)}
+  .fixo{position:sticky;top:110px;height:calc(100vh - 150px);max-height:640px;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--linha)}
   .fixo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
   .fixo img.on{opacity:1;transform:scale(1)}
   .fixo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,12,.8),transparent 50%)}
@@ -139,41 +210,18 @@
   .passos{position:relative;padding-left:46px}
   .passos::before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:2px;background:var(--linha)}
   .passos .linha-on{position:absolute;left:15px;top:12px;width:2px;height:0;background:linear-gradient(var(--laranja),#ffa35c);transition:height .2s linear}
-  .passo{min-height:52vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s var(--ease)}
-  .passo.on{opacity:1}
-  .passo .n{position:absolute;left:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid #3a414c;font:700 .85rem var(--fh);transition:background .4s,border-color .4s;margin-top:-4px}
-  .passo.on .n{background:var(--laranja2);border-color:var(--laranja2)}
-  .passo h3{font-size:clamp(1.6rem,2.8vw,2.4rem);margin-bottom:12px}
-  .passo p{color:var(--suave);margin:0;max-width:30em;font-size:1.05rem}
-
-  /* mock do sistema */
-  .vitrine{perspective:1600px;margin-top:60px}
-  .mock{background:var(--card);border:1px solid var(--linha);border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);overflow:hidden;transform:rotateX(18deg) scale(.92);transform-origin:50% 0;transition:transform .1s linear;will-change:transform}
-  .mock .barra{display:flex;gap:7px;padding:13px 16px;background:#0e1115;border-bottom:1px solid var(--linha);align-items:center}
-  .mock .barra i{width:11px;height:11px;border-radius:50%;background:#2a3038}
-  .mock .barra img{height:18px;margin-left:12px}
-  .mock .corpo{display:grid;grid-template-columns:190px 1fr;min-height:420px}
-  .mock .lado{background:#0e1115;border-right:1px solid var(--linha);padding:18px 12px;font-size:.84rem;color:var(--suave);display:flex;flex-direction:column;gap:4px}
-  .mock .lado span{padding:9px 12px;border-radius:8px}
-  .mock .lado .on{background:rgba(255,106,26,.15);color:#ffb27d}
-  .mock .conteudo{padding:22px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-  .kpi{background:var(--bg2);border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
-  .kpi small{display:block;color:var(--suave);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
-  .kpi b{font:800 1.6rem var(--fh)}
-  .lin{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--linha);border-radius:10px;margin-bottom:8px;font-size:.88rem;background:var(--bg2)}
-  .lin .n{font-weight:700;color:#fff;min-width:52px}
-  .lin .t{color:var(--suave);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tag{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
-  .t1{background:rgba(52,199,89,.15);color:#6ee08c}.t2{background:rgba(255,149,0,.16);color:#ffb340}.t3{background:rgba(10,132,255,.16);color:#6cb2ff}
-  .aviso-mock{font-size:.8rem;color:#6d7682;margin-top:16px;text-align:center}
-
+  .etapa{min-height:46vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s var(--ease)}
+  .etapa.on{opacity:1}
+  .etapa .n{position:absolute;left:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid #3a414c;font:700 .85rem var(--fh);transition:background .4s,border-color .4s;margin-top:-4px}
+  .etapa.on .n{background:var(--laranja2);border-color:var(--laranja2)}
+  .etapa h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin-bottom:12px}
+  .etapa p{color:var(--suave);margin:0;max-width:30em;font-size:1.05rem}
 
   /* faq */
   .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
-  details{border-bottom:1px solid var(--linha);padding:24px 0}
+  details{border-bottom:1px solid var(--linha);padding:22px 0}
   details:first-child{border-top:1px solid var(--linha)}
-  summary{cursor:pointer;font:700 1.15rem var(--fh);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  summary{cursor:pointer;font:700 1.12rem var(--fh);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";font:400 1.7rem/1 var(--fb);color:var(--laranja);transition:transform .3s var(--ease)}
   details[open] summary::after{transform:rotate(45deg)}
@@ -182,14 +230,10 @@
   /* chamada final */
   .final{position:relative;overflow:hidden;isolation:isolate;padding:clamp(90px,16vh,170px) 0;text-align:center}
   .final .px{position:absolute;inset:-20% 0;z-index:-2;background:url(img/caminhao.webp) center/cover;will-change:transform}
-  .final::before{content:"";position:absolute;inset:-1px 0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,13,16,0) 30%,rgba(11,13,16,0) 70%,var(--bg) 100%),radial-gradient(ellipse at center,rgba(11,13,16,.5),rgba(11,13,16,.9) 70%)}
-  .final h2{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1.02;max-width:13em;margin:0 auto 22px}
+  .final::before{content:"";position:absolute;inset:-1px 0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,13,16,0) 30%,rgba(11,13,16,0) 70%,var(--bg) 100%),radial-gradient(ellipse at center,rgba(11,13,16,.7),rgba(11,13,16,.92) 70%)}
+  .final h2{font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1.02;max-width:13em;margin:0 auto 22px}
   .final .sub{margin:0 auto 36px}
   .final .acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-
-  /* link do manual no rodapé: o © baixa o PDF */
-  .foot-manual{text-decoration:none}
-  .foot-manual:hover{text-decoration:underline;text-underline-offset:3px}
 
   footer{border-top:1px solid var(--linha);padding:44px 0;color:var(--suave);font-size:.88rem}
   footer .w{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
@@ -199,38 +243,47 @@
   footer .marca{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   footer .adm{font-size:.78rem;color:#5f6874;text-decoration:none}
   footer .adm:hover{color:#7d8794;text-decoration:underline;text-underline-offset:3px}
+  .foot-manual{text-decoration:none}
+  .foot-manual:hover{text-decoration:underline;text-underline-offset:3px}
 
   /* animações de rolagem */
-  .rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+  .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 100ms)}
   .rv.in{opacity:1;transform:none}
   .rv-clip{clip-path:inset(12% 6% 12% 6% round 22px);transition:clip-path 1.3s var(--ease)}
   .rv-clip.in{clip-path:inset(0 0 0 0 round 22px)}
-  .rv-clip img{transform:scale(1.25);transition:transform 1.6s var(--ease)}
-  .rv-clip.in img{transform:scale(1)}
 
+  @media(max-width:1100px){
+    .hero .w{grid-template-columns:1fr}
+    .palco{max-width:760px;margin:30px auto 40px}
+    .modulos{grid-template-columns:repeat(2,1fr)}
+  }
   @media(max-width:1000px){
     .topo nav a:not(.btn){display:none}
-    .duo,.plat,.faq{grid-template-columns:1fr}
-    .cx,.cx.g8,.cx.g6{grid-column:span 6}.cx.alto{grid-row:span 1}
-    .numeros{grid-template-columns:repeat(2,1fr)}
-    .fluxo{grid-template-columns:1fr}.fixo{position:relative;top:0;height:52vh}
-    .passo{min-height:auto;padding:30px 0;opacity:1}
-    .mock .corpo{grid-template-columns:1fr}.mock .lado{display:none}.kpis{grid-template-columns:repeat(2,1fr)}
-    .rolar{display:none}
+    .demo-palco{grid-template-columns:1fr}
+    .tour{position:relative;top:0}
+    .telas{max-height:none;flex-direction:row;flex-wrap:wrap}
+    .dores,.duo,.faq{grid-template-columns:1fr}
+    .dest,.dest.estreito,.dest.largo{grid-column:span 12}
+    .fluxo{grid-template-columns:1fr}.fixo{position:relative;top:0;height:46vh}
+    .etapa{min-height:auto;padding:28px 0;opacity:1}
   }
   @media(max-width:760px){
+    .topo .w{gap:12px;height:66px}.topo img.logo{height:28px}.topo nav{gap:8px}.topo .btn.peq{padding:9px 12px;font-size:.84rem}
+    .demo-abas button{font-size:.86rem;gap:6px}
+    .hero{padding-top:100px}
     .hero .bg{background-image:url(img/hero-m.webp)}
-    .hero::before{background:linear-gradient(0deg,var(--bg) 4%,rgba(8,9,12,.78) 45%,rgba(8,9,12,.5))}
-    .cx,.cx.g8,.cx.g6{grid-column:span 12}
     .hero .acoes .btn,.final .btn{width:100%}
-    .pl .btn{align-self:stretch}
-    .destaque-plat .cab::after{display:none}
-    .painel{min-height:440px}
+    .flut{display:none}
+    .fone{left:-2%;bottom:-16%}
+    .modulos{grid-template-columns:1fr}
+    .demo-abas{width:100%}.demo-abas button{flex:1;justify-content:center;padding:11px 10px}
+    .painel{min-height:420px}
+    .dest .shot{margin-left:20px}
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    .rv,.hero .lead,.hero .acoes,.numeros{opacity:1!important;transform:none!important}
-    .hero h1 .l>span{transform:none}.rv-clip{clip-path:none}.rv-clip img{transform:none}
+    .rv,.hero .lead,.hero .acoes,.hero .provas,.palco{opacity:1!important;transform:none!important}
+    .hero h1 .l>span{transform:none}.rv-clip{clip-path:none}
   }
 </style>
 </head>
@@ -239,7 +292,7 @@
 <header class="topo" id="topo"><div class="w">
   <a href="#"><img class="logo" src="logo.png" alt="Engrena"></a>
   <nav>
-    <a href="#solucao">Solução</a><a href="#recursos">Recursos</a><a href="#fluxo">Como funciona</a><a href="#faq">Dúvidas</a>
+    <a href="#demo">Demonstração</a><a href="#modulos">Módulos</a><a href="#fluxo">Como funciona</a><a href="#faq">Dúvidas</a>
     <a class="btn sec peq" href="app/">Entrar</a>
     <button type="button" class="btn prim peq" data-contato>Fale conosco</button>
   </nav>
@@ -249,31 +302,91 @@
 <section class="hero">
   <div class="bg" role="img" aria-label="Técnico de manutenção trabalhando em uma máquina industrial"></div>
   <div class="w">
-    <h1><span class="l"><span>Manutenção</span></span><span class="l"><span>sob controle,</span></span><span class="l"><span><em>do plano ao campo.</em></span></span></h1>
-    <p class="lead">Planos preventivos, ordens de serviço, estoque, compras e indicadores PCM em um só sistema. No computador para planejar, no celular para executar.</p>
-    <div class="acoes">
-      <button type="button" class="btn prim" data-contato><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Fale conosco</button>
-      <a class="btn sec" href="#recursos">Conheça os recursos</a>
+    <div>
+      <span class="selo"><i></i>Planejamento e controle da manutenção</span>
+      <h1><span class="l"><span>Manutenção</span></span><span class="l"><span>sob controle,</span></span><span class="l"><span><em>do plano ao campo.</em></span></span></h1>
+      <p class="lead">Planos preventivos, ordens de serviço, programação semanal, estoque, compras e indicadores PCM em um só sistema. No computador para planejar, no celular para executar.</p>
+      <div class="acoes">
+        <a class="btn prim" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5v14l11-7z"/></svg>Ver o sistema por dentro</a>
+        <button type="button" class="btn sec" data-contato>Fale conosco</button>
+      </div>
+      <ul class="provas">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Windows, Android e navegador</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Contrato por módulo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Dados isolados por empresa</li>
+      </ul>
     </div>
-    <div class="numeros">
-      <div><b data-conta="8">0</b><span>módulos integrados</span></div>
-      <div><b data-conta="3">0</b><span>formas de usar: Windows, Android e navegador</span></div>
-      <div><b data-conta="3">0</b><span>perfis de acesso</span></div>
-      <div><b>PDF</b><span>ordem pronta para assinar</span></div>
+    <div class="palco" id="palco" aria-hidden="true">
+      <div class="gira" id="gira">
+        <div class="note"><div class="barra"><i></i><i></i><i></i><span>Programação semanal</span></div>
+          <img src="img/tela-programacao.webp" alt="" width="1600" height="837"></div>
+        <div class="fone"><img src="img/tela-cel-ordens-hoje.webp" alt="" width="560" height="1149"></div>
+        <div class="flut a"><span class="bolha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span><b>Semana 48</b>carga x capacidade da equipe</span></div>
+        <div class="flut b"><span class="bolha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>No campo</b>a ordem chega no celular</span></div>
+      </div>
     </div>
   </div>
-  <div class="rolar" aria-hidden="true"></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="trilho">
-  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span><span>Eventos e alertas</span>
-  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span><span>Eventos e alertas</span>
+  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Programação semanal</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span>
+  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Programação semanal</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span>
 </div></div>
 
-<section id="solucao" class="bloco"><div class="w">
+<section class="bloco"><div class="w">
+  <span class="ov rv">Por que mudar</span>
+  <h2 class="h2 rv" style="--d:1">Chega de planilha,<br><em>papel e ordem perdida.</em></h2>
+  <p class="sub rv" style="--d:2">O PCM fica refém de arquivos soltos, do caderno do técnico e da memória de quem está no turno. O Engrena coloca tudo na mesma ordem, do pedido ao fechamento.</p>
+  <div class="dores">
+    <div class="dor rv"><p class="antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Programação na planilha, refeita toda segunda</p>
+      <h3>A semana montada em minutos</h3><p>Arraste as ordens para os dias e veja na hora a carga de cada equipe contra as horas disponíveis, já descontando férias e feriados.</p></div>
+    <div class="dor rv" style="--d:1"><p class="antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Ordem em papel que volta rasgada ou não volta</p>
+      <h3>A execução registrada no ato</h3><p>O técnico confirma cada operação no celular, aponta horas e materiais. A ordem só encerra quando tudo estiver confirmado.</p></div>
+    <div class="dor rv" style="--d:2"><p class="antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>Indicador montado à mão na véspera da reunião</p>
+      <h3>Indicadores que se calculam sozinhos</h3><p>Disponibilidade, MTBF, MTTR, backlog, preventiva x corretiva e custo por centro saem dos registros do dia a dia.</p></div>
+  </div>
+</div></section>
+
+<section id="demo" class="bloco"><div class="w">
+  <div class="demo-topo">
+    <div>
+      <span class="ov rv">Demonstração</span>
+      <h2 class="h2 rv" style="--d:1">Veja o Engrena <em>por dentro.</em></h2>
+      <p class="sub rv" style="--d:2">Estas são as telas reais do sistema, com os dados de uma mineração fictícia. Passe tela a tela e compare o computador com o celular.</p>
+    </div>
+    <div class="demo-abas" role="tablist" aria-label="Versão da demonstração">
+      <button type="button" role="tab" id="aba-pc" aria-controls="quadro-pc" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Computador</button>
+      <button type="button" role="tab" id="aba-cel" aria-controls="quadro-cel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Celular e Android</button>
+    </div>
+  </div>
+  <div class="demo-palco">
+    <div>
+      <div class="demo-quadro" id="quadro-pc" role="tabpanel" aria-labelledby="aba-pc">
+        <div class="pc"><div class="barra"><i></i><i></i><i></i><span>Engrena · Windows e navegador</span></div>
+          <div class="tela" data-largura="1366" data-altura="820"><div class="tampa"></div><div class="carregar">Abrindo as telas do sistema…</div></div></div>
+      </div>
+      <div class="demo-quadro" id="quadro-cel" role="tabpanel" aria-labelledby="aba-cel" hidden>
+        <div class="cel"><div class="tela" data-largura="390" data-altura="800"><div class="tampa"></div><div class="carregar">Abrindo as telas do sistema…</div></div></div>
+      </div>
+      <p class="demo-nota">Dados fictícios, só para mostrar as telas.</p>
+    </div>
+    <aside class="tour" aria-live="polite">
+      <span class="passo" id="tour-passo">1 de 1</span>
+      <h3 id="tour-titulo"></h3>
+      <p id="tour-texto"></p>
+      <div class="nav">
+        <button type="button" class="btn sec peq" id="tour-ant">Anterior</button>
+        <button type="button" class="btn prim peq" id="tour-prox">Próxima tela</button>
+      </div>
+      <div class="telas" id="tour-telas" aria-label="Telas da demonstração"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="w">
   <span class="ov rv">A solução</span>
-  <h2 class="h2 rv" style="--d:1">Do escritório de PCM<br>ao chão de fábrica, <em>sem papel perdido.</em></h2>
-  <p class="sub rv" style="--d:2">Quem planeja e quem executa trabalham sobre a mesma ordem, em tempo real. Cada hora, peça e confirmação fica registrada no histórico do equipamento.</p>
+  <h2 class="h2 rv" style="--d:1">Do escritório de PCM<br>ao chão de fábrica, <em>na mesma ordem.</em></h2>
+  <p class="sub rv" style="--d:2">Quem planeja e quem executa trabalham sobre o mesmo registro. Cada hora, peça e confirmação fica no histórico do equipamento.</p>
   <div class="duo">
     <div class="painel rv-clip">
       <img src="img/planejamento.webp" alt="Engenheiros planejando a manutenção na área" loading="lazy">
@@ -296,28 +409,43 @@
   </div>
 </div></section>
 
-<section id="recursos" class="bloco" style="padding-top:0"><div class="w">
-  <span class="ov rv">Recursos</span>
-  <h2 class="h2 rv" style="--d:1">Tudo o que a manutenção precisa,<br><em>em um só lugar.</em></h2>
-  <p class="sub rv" style="--d:2">Feito a partir da rotina real de uma planta industrial, do planejamento à execução e ao custo.</p>
-  <div class="bento">
-    <div class="cx f g8 alto rv"><img src="img/solda.webp" alt="Soldador realizando reparo" loading="lazy">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
-      <h3>Ordens de serviço completas</h3><p>Confirmação operação por operação, status do sistema e do usuário, encerramento técnico e PDF da ordem pronto para assinatura.</p></div>
-    <div class="cx rv" style="--d:1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-      <h3>Planos preventivos</h3><p>Periodicidade por tempo ou horímetro. O plano gera a ordem com todas as atividades.</p></div>
-    <div class="cx rv" style="--d:2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <h3>Apontamento de horas</h3><p>Horas por colaborador e custo da mão de obra somados à ordem automaticamente.</p></div>
-    <div class="cx rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
-      <h3>Estoque de materiais</h3><p>Reserva, retirada e devolução ligadas à ordem, com saldo e custo médio atualizados.</p></div>
-    <div class="cx f g8 rv" style="--d:1"><img src="img/eletrica.webp" alt="Eletricista inspecionando um painel" loading="lazy">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 21h20zM12 9v5M12 17.5v.5"/></svg></div>
-      <h3>Eventos e alertas</h3><p>Falhas registradas no ato, com equipamento, criticidade e foto. Ninguém fica sabendo tarde demais.</p></div>
-    <div class="cx g6 rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></div>
-      <h3>Compras</h3><p>Requisições e acompanhamento até o recebimento, com alerta de item parado.</p></div>
-    <div class="cx f g6 rv" style="--d:1"><img src="img/tablet.webp" alt="Indicadores de manutenção em um tablet" loading="lazy">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div>
-      <h3>Indicadores PCM</h3><p>Preventiva x corretiva, backlog, atraso e custo por equipamento, prontos para a reunião.</p></div>
+<section id="modulos" class="bloco" style="padding-top:0"><div class="w">
+  <span class="ov rv">Módulos</span>
+  <h2 class="h2 rv" style="--d:1">Contrate o que a sua<br>operação <em>precisa hoje.</em></h2>
+  <p class="sub rv" style="--d:2">Cada módulo funciona sozinho e conversa com os outros. Comece pelo essencial e amplie quando quiser.</p>
+  <div class="modulos">
+    <div class="mod rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+      <h3>Ordens e notas</h3><p>Da nota de falha à ordem encerrada, com operações, status e PDF pronto para assinar.</p></div>
+    <div class="mod rv" style="--d:1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+      <h3>Preventiva</h3><p>Planos por tempo ou horímetro, listas de tarefas e o mapa de 52 semanas.</p></div>
+    <div class="mod rv" style="--d:2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3>Programação</h3><p>Semana por dia e equipe, backlog por ofício, HH disponível, feriados e grandes paradas.</p></div>
+    <div class="mod rv" style="--d:3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <h3>Confiabilidade</h3><p>Análise de falhas, medições com limites, disponibilidade, MTBF e MTTR por equipamento.</p></div>
+    <div class="mod rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div>
+      <h3>Estoque</h3><p>Reserva, retirada e devolução ligadas à ordem, almoxarifado e inventário com custo médio.</p></div>
+    <div class="mod rv" style="--d:1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></div>
+      <h3>Compras</h3><p>Requisição, cotação, aprovação por alçada, pedido e recebimento com alerta de atraso.</p></div>
+    <div class="mod rv" style="--d:2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <h3>Custos</h3><p>Mão de obra, material e serviços por ordem, centro de custo e orçado x realizado.</p></div>
+    <div class="mod rv" style="--d:3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+      <h3>App de campo</h3><p>Ordens do dia, confirmação, horas, materiais e eventos no Android ou no navegador do celular.</p></div>
+  </div>
+  <div class="mod-cta rv"><p>Não sabe por onde começar? Contamos como outras operações fizeram e montamos o pacote com você.</p><button type="button" class="btn prim peq" data-contato>Montar meu pacote</button></div>
+</div></section>
+
+<section class="bloco" style="padding-top:0"><div class="w">
+  <span class="ov rv">Feito para o PCM</span>
+  <h2 class="h2 rv" style="--d:1">Os detalhes que fazem<br><em>a diferença no dia a dia.</em></h2>
+  <div class="destaques">
+    <div class="dest largo rv"><div class="txt"><h3>O ano inteiro da preventiva em uma tela</h3><p>O mapa de 52 semanas mostra o que está programado, executado e atrasado em cada plano.</p></div>
+      <div class="shot"><img src="img/tela-mapa-52.webp" alt="Tela do mapa de 52 semanas" loading="lazy" width="1600" height="960"></div></div>
+    <div class="dest estreito rv" style="--d:1"><div class="txt"><h3>A ordem no bolso do técnico</h3><p>Operações, materiais e horas direto do equipamento.</p></div>
+      <div class="shot fone-shot"><img src="img/tela-cel-ordem.webp" alt="Ordem de serviço aberta no celular" loading="lazy" width="560" height="1149"></div></div>
+    <div class="dest estreito rv"><div class="txt"><h3>Ajuda que mostra onde clicar</h3><p>Cada processo explicado, com um guia que abre a tela e destaca o próximo passo. Menos treinamento, menos erro.</p></div>
+      <div class="shot"><img src="img/tela-guia.webp" alt="Guia da Ajuda destacando o próximo passo na tela" loading="lazy"></div></div>
+    <div class="dest largo rv" style="--d:1"><div class="txt"><h3>Indicadores prontos para a reunião</h3><p>Disponibilidade, MTBF, MTTR, preventiva x corretiva e custo por centro, sem montar planilha.</p></div>
+      <div class="shot"><img src="img/tela-indicadores.webp" alt="Tela de indicadores e custos" loading="lazy" width="1600" height="960"></div></div>
   </div>
 </div></section>
 
@@ -344,51 +472,24 @@
     </div>
     <div class="passos">
       <div class="linha-on" id="linha-on"></div>
-      <div class="passo on"><span class="n">1</span><h3>Plano</h3><p>Defina as atividades, a frequência e o equipamento. O Engrena calcula as próximas datas sozinho.</p></div>
-      <div class="passo"><span class="n">2</span><h3>Ordem</h3><p>Gerada pelo plano, com todas as atividades como operações, materiais e ferramental já preenchidos.</p></div>
-      <div class="passo"><span class="n">3</span><h3>Execução</h3><p>O técnico confirma cada operação no celular ou no PC e aponta horas e materiais usados.</p></div>
-      <div class="passo"><span class="n">4</span><h3>Encerramento</h3><p>A ordem só fecha com todas as operações confirmadas. Sem pendência escondida.</p></div>
-      <div class="passo"><span class="n">5</span><h3>Indicadores</h3><p>Custo, horas e histórico por equipamento alimentam os indicadores PCM automaticamente.</p></div>
+      <div class="etapa on"><span class="n">1</span><h3>Plano</h3><p>Defina as atividades, a frequência e o equipamento. O Engrena calcula as próximas datas sozinho.</p></div>
+      <div class="etapa"><span class="n">2</span><h3>Ordem</h3><p>Gerada pelo plano, com as atividades como operações e os materiais e horas já previstos.</p></div>
+      <div class="etapa"><span class="n">3</span><h3>Programação e execução</h3><p>A ordem entra na semana da equipe. O técnico confirma cada operação no celular ou no computador e aponta horas e materiais.</p></div>
+      <div class="etapa"><span class="n">4</span><h3>Encerramento</h3><p>A ordem só fecha com todas as operações confirmadas. Sem pendência escondida.</p></div>
+      <div class="etapa"><span class="n">5</span><h3>Indicadores</h3><p>Custo, horas e histórico por equipamento alimentam os indicadores PCM automaticamente.</p></div>
     </div>
-  </div>
-</div></section>
-
-<section class="bloco" style="padding-top:0"><div class="w">
-  <span class="ov rv">O sistema</span>
-  <h2 class="h2 rv" style="--d:1">Simples de usar. <em>Completo onde importa.</em></h2>
-  <div class="vitrine">
-    <div class="mock" id="mock" aria-hidden="true">
-      <div class="barra"><i></i><i></i><i></i><img src="logo.png" alt=""></div>
-      <div class="corpo">
-        <div class="lado"><span class="on">Ordens</span><span>Planos</span><span>Backlog</span><span>Materiais</span><span>Compras</span><span>Eventos</span><span>Indicadores</span></div>
-        <div class="conteudo">
-          <div class="kpis">
-            <div class="kpi"><small>Abertas</small><b>24</b></div>
-            <div class="kpi"><small>Em execução</small><b>9</b></div>
-            <div class="kpi"><small>Preventiva</small><b>82%</b></div>
-            <div class="kpi"><small>Backlog</small><b>3,5 d</b></div>
-          </div>
-          <div class="lin"><span class="n">#164</span><span class="t">Abrir bomba de polpa para inspeção</span><span class="tag t1">Concluída</span></div>
-          <div class="lin"><span class="n">#165</span><span class="t">Inspeção de transportador de correia</span><span class="tag t2">Em execução</span></div>
-          <div class="lin"><span class="n">#171</span><span class="t">Lubrificação programada do mancal</span><span class="tag t3">Liberada</span></div>
-          <div class="lin"><span class="n">#172</span><span class="t">Troca de rolamento do alimentador</span><span class="tag t3">Liberada</span></div>
-          <div class="lin"><span class="n">#173</span><span class="t">Calibração de instrumentos da britagem</span><span class="tag t3">Liberada</span></div>
-        </div>
-      </div>
-    </div>
-    <p class="aviso-mock">Ilustração do sistema com dados de exemplo.</p>
   </div>
 </div></section>
 
 <section id="faq" class="bloco"><div class="w faq">
   <div><span class="ov rv">Dúvidas</span><h2 class="h2 rv" style="--d:1">Perguntas<br><em>frequentes.</em></h2></div>
   <div class="rv" style="--d:1">
-    <details><summary>Esqueci minha senha. E agora?</summary><p>Na tela de login do aplicativo, toque em <b>Esqueci minha senha</b>, informe seu e-mail e siga o link que você receber.</p></details>
+    <details><summary>Como começo a usar?</summary><p>Fale com a gente: entendemos a sua rotina, montamos o pacote de módulos e criamos o acesso da sua empresa. Equipamentos, colaboradores e materiais podem ser importados de planilhas.</p></details>
+    <details><summary>Posso contratar só alguns módulos?</summary><p>Sim. O Engrena é dividido em módulos (ordens e notas, preventiva, programação, confiabilidade, estoque, compras e custos) e você contrata o pacote que faz sentido para a sua operação.</p></details>
     <details><summary>Como recebo meu acesso?</summary><p>O acesso é criado para a sua empresa pela equipe Engrena, com os módulos contratados. Depois, o administrador da sua empresa libera as telas de cada pessoa. Cada empresa enxerga apenas os próprios dados.</p></details>
-    <details><summary>Posso contratar só alguns módulos?</summary><p>Sim. O Engrena é dividido em módulos (ordens e notas, preventiva, programação, confiabilidade, estoque, compras e custos) e você contrata o pacote que faz sentido para a sua operação. Fale conosco para montar o seu.</p></details>
     <details><summary>Funciona no iPhone ou no Mac?</summary><p>Sim, pela versão online: é só entrar pelo navegador, sem instalar nada. No Windows e no Android também há o aplicativo instalado.</p></details>
+    <details><summary>Esqueci minha senha. E agora?</summary><p>Na tela de login do aplicativo, toque em <b>Esqueci minha senha</b>, informe seu e-mail e siga o link que você receber.</p></details>
     <details><summary>Como atualizo o aplicativo?</summary><p>A versão online está sempre atualizada. No Windows, ao abrir, o app avisa quando há versão nova. No Android, use <b>Mais → Verificar atualização</b>.</p></details>
-    <details><summary>Como desinstalar?</summary><p>No Windows: Configurações → Aplicativos → Engrena → Desinstalar. No Android, segure o ícone e escolha Desinstalar.</p></details>
   </div>
 </div></section>
 
@@ -397,7 +498,10 @@
   <div class="w">
     <h2 class="rv">Coloque a manutenção <span style="color:var(--laranja);white-space:nowrap">para girar.</span></h2>
     <p class="sub rv" style="--d:1">Conte como é a sua manutenção e montamos o pacote de módulos certo para a sua empresa.</p>
-    <div class="acoes rv" style="--d:2"><button type="button" class="btn prim" data-contato><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Fale conosco</button></div>
+    <div class="acoes rv" style="--d:2">
+      <button type="button" class="btn prim" data-contato><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Fale conosco</button>
+      <a class="btn sec" href="#demo">Ver as telas de novo</a>
+    </div>
   </div>
 </section>
 </main>
@@ -405,7 +509,7 @@
 <footer><div class="w">
   <div class="marca"><img src="logo.png" alt="Engrena"><a class="adm" href="painel/" rel="nofollow">Área do administrador</a></div>
   <a class="foot-manual" id="baixar-manual" href="https://fdhkcbsazgidnmkxspwg.supabase.co/storage/v1/object/public/app-updates/Manual_do_Usuario_Engrena.pdf?download=Manual_do_Usuario_Engrena.pdf" title="Manual do usuário (PDF)">© <span id="ano"></span> Engrena · Gestão e planejamento da manutenção</a>
-  <span class="cred">Fotos: <a href="https://unsplash.com/?utm_source=engrena&utm_medium=referral" rel="noopener" target="_blank">Unsplash</a> (licença Unsplash).</span>
+  <span class="cred">Fotos: <a href="https://unsplash.com/?utm_source=engrena&utm_medium=referral" rel="noopener" target="_blank">Unsplash</a> (licença Unsplash). Telas do sistema com dados fictícios.</span>
 </div></footer>
 
 <script>
@@ -425,33 +529,32 @@
   // Botão de contato: ainda sem destino definido.
   document.querySelectorAll("[data-contato]").forEach(b => b.addEventListener("click", e => e.preventDefault()));
 
-  // ---------- interações de rolagem ----------
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Revelar ao entrar na tela
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".rv,.rv-clip").forEach(el => io.observe(el));
 
-  // Contadores do topo
-  document.querySelectorAll("[data-conta]").forEach(el => {
-    const alvo = +el.dataset.conta;
-    if (calmo) { el.textContent = alvo; return; }
-    const t0 = performance.now() + 900;
-    const passo = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1200)); el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-  });
-
   // Brilho que segue o mouse nos cartões
-  document.querySelectorAll(".cx").forEach(c => c.addEventListener("pointermove", e => {
+  document.querySelectorAll(".dor").forEach(c => c.addEventListener("pointermove", e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
   }));
 
+  // Hero: o computador e o celular inclinam levemente com o mouse
+  const palco = document.getElementById("palco"), gira = document.getElementById("gira");
+  if (!calmo && matchMedia("(hover:hover)").matches) {
+    document.querySelector(".hero").addEventListener("pointermove", e => {
+      const r = palco.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      gira.style.transform = "rotateY(" + (-9 + x * 10) + "deg) rotateX(" + (5 - y * 8) + "deg)";
+    });
+  }
+
   const topo = document.getElementById("topo"), prog = document.getElementById("prog");
-  const pxs = [...document.querySelectorAll(".px")], heroBg = document.querySelector(".hero .bg");
+  const pxs = [...document.querySelectorAll(".px")];
   const paineis = [...document.querySelectorAll(".painel img")];
-  const mock = document.getElementById("mock");
-  const passos = [...document.querySelectorAll(".passo")], fotos = [...document.querySelectorAll(".fixo img")];
+  const etapas = [...document.querySelectorAll(".etapa")], fotos = [...document.querySelectorAll(".fixo img")];
   const linhaOn = document.getElementById("linha-on"), caixaPassos = document.querySelector(".passos");
   const etqN = document.getElementById("etq-n"), etqT = document.getElementById("etq-t");
   let atual = 0, pendente = false;
@@ -462,8 +565,6 @@
     topo.classList.toggle("solido", y > 40);
     prog.style.transform = "scaleX(" + (doc > 0 ? y / doc : 0) + ")";
     if (calmo) return;
-
-    if (y < vh) heroBg.style.translate = "0 " + (y * .3) + "px";
     pxs.forEach(el => {
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
@@ -476,31 +577,124 @@
       if (r.bottom < 0 || r.top > vh) return;
       img.style.translate = "0 " + (((r.top + r.height / 2) / vh - .5) * -60 - 30) + "px";
     });
-
-    // Vitrine: o mock "deita" e endireita conforme entra na tela
-    const rm = mock.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (vh - rm.top) / (vh * .75)));
-    mock.style.transform = "rotateX(" + (18 * (1 - p)) + "deg) scale(" + (.92 + .08 * p) + ")";
-
     // Fluxo: etapa ativa + linha de progresso + foto fixa
     if (innerWidth > 1000) {
       let ativo = 0;
-      passos.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 < vh * .6) ativo = i; });
+      etapas.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top + r.height / 2 < vh * .6) ativo = i; });
       if (ativo !== atual) {
-        passos.forEach((s, i) => s.classList.toggle("on", i <= ativo));
+        etapas.forEach((s, i) => s.classList.toggle("on", i <= ativo));
         fotos.forEach((f, i) => f.classList.toggle("on", i === ativo));
-        etqN.textContent = "Etapa " + (ativo + 1); etqT.textContent = passos[ativo].querySelector("h3").textContent;
+        etqN.textContent = "Etapa " + (ativo + 1); etqT.textContent = etapas[ativo].querySelector("h3").textContent;
         atual = ativo;
       }
       const rc = caixaPassos.getBoundingClientRect();
-      const h = Math.min(rc.height - 24, Math.max(0, vh * .6 - rc.top));
-      linhaOn.style.height = h + "px";
+      linhaOn.style.height = Math.min(rc.height - 24, Math.max(0, vh * .6 - rc.top)) + "px";
     }
   }
   const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } };
   addEventListener("scroll", pedir, { passive: true });
   addEventListener("resize", pedir);
   quadro();
+
+  // Demonstração: as telas reais do app (/demo/) passando tela a tela. O quadro é só para ver (coberto),
+  // carrega quando a seção chega perto e só a versão escolhida.
+  (() => {
+    const TOUR = {
+      pc: [
+        ["#/", "Minha mesa", "Cada pessoa abre o dia na própria mesa: metas do PCM, cumprimento da programação e o que precisa de atenção hoje."],
+        ["#/programacao", "Programação semanal", "As ordens da semana distribuídas por dia, com a carga de cada equipe e os impedimentos (falta de material, parada, permissão)."],
+        ["#/backlog", "Backlog", "O trabalho pendente por ofício, em semanas de equipe, e a idade das ordens. Mostra se a equipe dá conta da demanda."],
+        ["#/hh", "HH e disponibilidade", "Horas disponíveis de cada colaborador na semana, já descontando férias, ausências e feriados, contra o que foi programado."],
+        ["#/ordens", "Ordens de manutenção", "Todas as ordens com prioridade e status. Daqui saem o PDF da ordem, o histórico, a liberação e o encerramento."],
+        ["#/eventos", "Notas e eventos", "Falhas e anomalias registradas no ato, com equipamento e criticidade. Viram ordem com um clique."],
+        ["#/planos", "Planos de manutenção", "Preventivas por tempo ou horímetro. O plano gera a ordem sozinho, com as tarefas, peças e horas previstas."],
+        ["#/mapa-52", "Mapa de 52 semanas", "O ano inteiro da preventiva em uma tela: o que está programado, executado e atrasado em cada semana."],
+        ["#/materiais", "Materiais e estoque", "Saldo, custo médio e movimentações. A retirada para uma ordem já soma o custo do material nela."],
+        ["#/compras", "Compras", "Requisição, cotação, aprovação por alçada, pedido e recebimento, com alerta quando a entrega atrasa a ordem."],
+        ["#/indicadores", "Indicadores e custos", "Disponibilidade, MTBF, MTTR, preventiva x corretiva, backlog e custo por centro, prontos para a reunião."],
+        ["#/ajuda", "Ajuda com guia", "Todos os processos explicados, com um guia que abre a tela e mostra onde clicar, passo a passo."]
+      ],
+      cel: [
+        ["0", "Ordens do dia", "O técnico abre o celular e vê as ordens programadas para hoje, com prioridade, equipamento e datas."],
+        ["1", "Eventos", "Falhas registradas direto do equipamento, com foto e criticidade, para o planejamento agir."],
+        ["2", "Alertas", "O que pede atenção: ordens atrasadas, medições fora do limite e estoque abaixo do mínimo."],
+        ["3", "Mais", "Medições, confiabilidade, indicadores e a Ajuda, na palma da mão. Funciona no Android e no navegador."]
+      ]
+    };
+    const el = (id) => document.getElementById(id);
+    const abas = { pc: el("aba-pc"), cel: el("aba-cel") };
+    const quadros = { pc: el("quadro-pc"), cel: el("quadro-cel") };
+    let qual = matchMedia("(max-width:760px)").matches ? "cel" : "pc", passo = 0, visivel = false;
+    const tela = () => quadros[qual].querySelector(".tela");
+    const ajustar = (t) => {
+      if (!t.clientWidth) return;
+      const k = t.clientWidth / +t.dataset.largura;
+      t.style.height = Math.round(+t.dataset.altura * k) + "px";
+      const f = t.querySelector("iframe");
+      if (f) f.style.transform = "scale(" + k + ")";
+    };
+    const irPara = () => {
+      const f = tela().querySelector("iframe");
+      if (!f || !f.dataset.pronto) return;
+      const alvo = TOUR[qual][passo][0];
+      try {
+        // No celular o app reescreve o endereço; a aba vai por uma variável da janela.
+        if (qual === "cel") f.contentWindow.engrenaAba = +alvo;
+        else f.contentWindow.location.hash = alvo;
+      } catch (e) {}
+    };
+    const carregar = () => {
+      const t = tela();
+      if (!t.querySelector("iframe")) {
+        const f = document.createElement("iframe");
+        f.title = "Demonstração do Engrena (" + (qual === "pc" ? "computador" : "celular") + ")";
+        f.tabIndex = -1;
+        f.style.width = t.dataset.largura + "px";
+        f.style.height = t.dataset.altura + "px";
+        f.src = qual === "pc" ? "demo/" + TOUR.pc[passo][0] : "demo/";
+        f.addEventListener("load", () => setTimeout(() => {
+          f.dataset.pronto = "1";
+          const c = t.querySelector(".carregar"); if (c) c.remove();
+          irPara();
+        }, 2500));
+        t.appendChild(f);
+      }
+      ajustar(t);
+    };
+    const desenhar = () => {
+      const lista = TOUR[qual];
+      el("tour-passo").textContent = "Tela " + (passo + 1) + " de " + lista.length;
+      el("tour-titulo").textContent = lista[passo][1];
+      el("tour-texto").textContent = lista[passo][2];
+      el("tour-ant").disabled = passo === 0;
+      el("tour-prox").textContent = passo === lista.length - 1 ? "Voltar ao início" : "Próxima tela";
+      el("tour-telas").replaceChildren(...lista.map((x, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-current", String(i === passo));
+        const n = document.createElement("span"); n.textContent = String(i + 1).padStart(2, "0");
+        b.append(n, x[1]);
+        b.addEventListener("click", () => { passo = i; desenhar(); irPara(); });
+        return b;
+      }));
+    };
+    const mostrar = (q) => {
+      qual = q; passo = 0;
+      for (const k of ["pc", "cel"]) { abas[k].setAttribute("aria-selected", String(k === q)); quadros[k].hidden = k !== q; }
+      desenhar();
+      if (visivel) { carregar(); irPara(); } else ajustar(tela());
+    };
+    abas.pc.addEventListener("click", () => mostrar("pc"));
+    abas.cel.addEventListener("click", () => mostrar("cel"));
+    el("tour-ant").addEventListener("click", () => { if (passo > 0) { passo--; desenhar(); irPara(); } });
+    el("tour-prox").addEventListener("click", () => { passo = (passo + 1) % TOUR[qual].length; desenhar(); irPara(); });
+    mostrar(qual);
+    new IntersectionObserver((es, o) => {
+      if (!es.some(e => e.isIntersecting)) return;
+      visivel = true; carregar(); o.disconnect();
+    }, { rootMargin: "400px" }).observe(el("demo"));
+    addEventListener("resize", () => document.querySelectorAll("#demo .tela").forEach(ajustar));
+  })();
 </script>
 </body>
 </html>

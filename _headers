@@ -16,3 +16,9 @@
   X-Robots-Tag: noindex
   Referrer-Policy: no-referrer
   Cache-Control: no-cache
+
+/demo/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache
