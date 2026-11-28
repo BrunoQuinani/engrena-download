@@ -69,10 +69,7 @@
      background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;
      mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
   .hero .w{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,4vw,70px);align-items:center}
-  .selo{display:inline-flex;gap:9px;align-items:center;font-size:.84rem;color:#dfe3e8;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);padding:7px 14px;border-radius:99px}
-  .selo i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%{box-shadow:0 0 0 9px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
-  .hero h1{font-size:clamp(2.5rem,5.4vw,5rem);line-height:1;margin:24px 0 22px;font-weight:800}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,5rem);line-height:1;margin:0 0 22px;font-weight:800}
   .hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em}
   .hero h1 .l>span{display:inline-block;transform:translateY(105%);animation:sobe 1s var(--ease) forwards}
   .hero h1 .l:nth-child(2)>span{animation-delay:.12s}.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
@@ -101,12 +98,6 @@
   .flut.a{right:-3%;top:-7%;animation-delay:-2s}
   .flut.b{right:6%;bottom:-9%;animation-delay:-4s}
 
-  /* faixa de módulos */
-  .marquee{border-block:1px solid var(--linha);background:var(--bg2);overflow:hidden;padding:20px 0;white-space:nowrap}
-  .marquee .trilho{display:inline-flex;gap:56px;animation:corre 40s linear infinite;padding-left:56px}
-  .marquee span{font:700 clamp(1.05rem,1.8vw,1.45rem) var(--fh);color:#5d6673;display:inline-flex;align-items:center;gap:56px}
-  .marquee span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--laranja)}
-  @keyframes corre{to{transform:translateX(-50%)}}
 
   /* dores x solução */
   .dores{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,18px);margin-top:54px}
@@ -303,7 +294,6 @@
   <div class="bg" role="img" aria-label="Técnico de manutenção trabalhando em uma máquina industrial"></div>
   <div class="w">
     <div>
-      <span class="selo"><i></i>Planejamento e controle da manutenção</span>
       <h1><span class="l"><span>Manutenção</span></span><span class="l"><span>sob controle,</span></span><span class="l"><span><em>do plano ao campo.</em></span></span></h1>
       <p class="lead">Planos preventivos, ordens de serviço, programação semanal, estoque, compras e indicadores PCM em um só sistema. No computador para planejar, no celular para executar.</p>
       <div class="acoes">
@@ -328,10 +318,6 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="trilho">
-  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Programação semanal</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span>
-  <span>Ordens de serviço</span><span>Planos preventivos</span><span>Programação semanal</span><span>Backlog</span><span>Apontamento de horas</span><span>Estoque</span><span>Compras</span><span>Indicadores PCM</span>
-</div></div>
 
 <section class="bloco"><div class="w">
   <span class="ov rv">Por que mudar</span>
