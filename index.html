@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:title" content="Engrena — Gestão e planejamento da manutenção">
 <meta property="og:description" content="Planos, ordens, programação, estoque, compras e indicadores de manutenção, no computador e no celular.">
-<meta property="og:image" content="https://engrena-app.pages.dev/img/tela-programacao.webp">
+<meta property="og:image" content="https://sistemaengrena.com.br/img/tela-programacao.webp">
 <link rel="preload" as="image" href="img/tela-programacao.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,6 +495,7 @@
 <footer><div class="w">
   <div class="marca"><img src="logo.png" alt="Engrena"><a class="adm" href="painel/" rel="nofollow">Área do administrador</a></div>
   <a class="foot-manual" id="baixar-manual" href="https://fdhkcbsazgidnmkxspwg.supabase.co/storage/v1/object/public/app-updates/Manual_do_Usuario_Engrena.pdf?download=Manual_do_Usuario_Engrena.pdf" title="Manual do usuário (PDF)">© <span id="ano"></span> Engrena · Gestão e planejamento da manutenção</a>
+  <a class="foot-manual" href="mailto:contato@sistemaengrena.com.br">contato@sistemaengrena.com.br</a>
   <span class="cred">Fotos: <a href="https://unsplash.com/?utm_source=engrena&utm_medium=referral" rel="noopener" target="_blank">Unsplash</a> (licença Unsplash). Telas do sistema com dados fictícios.</span>
 </div></footer>
 
@@ -512,8 +513,9 @@
     } catch (e) { /* sem a revisão, o link continua baixando o PDF */ }
   })();
 
-  // Botão de contato: ainda sem destino definido.
-  document.querySelectorAll("[data-contato]").forEach(b => b.addEventListener("click", e => e.preventDefault()));
+  // Botão de contato: abre um e-mail para contato@ (encaminhado pela Cloudflare).
+  const contato = "mailto:contato@sistemaengrena.com.br?subject=" + encodeURIComponent("Quero conhecer o Engrena");
+  document.querySelectorAll("[data-contato]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); location.href = contato; }));
 
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
